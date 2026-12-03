@@ -305,6 +305,15 @@ async function sb(path, opts = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+// Supabase renvoie au plus 1000 lignes par requête : on lit tout, page par page.
+async function sbAll(path) {
+  const out = []; const size = 1000;
+  for (let from = 0; ; from += size) {
+    const page = await sb(path, { headers: { Range: from + "-" + (from + size - 1), "Range-Unit": "items" } });
+    out.push(...(page || [])); if (!page || page.length < size) return out;
+  }
+}
+
 /* ---------- état ---------- */
 let me = store.get("me", null);
 const SEASON_START = "2026-11-13";
@@ -326,9 +335,9 @@ async function refreshScores() {
   try {
     [guesses, allGuesses] = await Promise.all([
       sb("guesses?select=player,riddle,hints_used,guess,correct,points&day=eq." + day.id),
-      sb("guesses?select=player,day,riddle,guess,correct,points&day=gte." + SEASON_START)
+      sbAll("guesses?select=player,day,riddle,guess,correct,points&day=gte." + SEASON_START + "&order=id.asc")
     ]);
-    try { picks = await sb("picks?select=night,player,game,pick,created_at&night=gte." + SEASON_START + "&order=created_at.asc"); } catch (e) { picks = []; }
+    try { picks = await sbAll("picks?select=night,player,game,pick,created_at&night=gte." + SEASON_START + "&order=created_at.asc,id.asc"); } catch (e) { picks = []; }
     banner("");
   } catch (e) {
     banner("Impossible de joindre la base de scores pour l'instant. Les devinettes restent visibles, réessaie dans un moment.");
