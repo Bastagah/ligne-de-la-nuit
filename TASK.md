@@ -40,6 +40,7 @@ Ordre de sélection : MVP, Frenchie, Rookie, Looser, puis Révélation. Ordre d'
 - `line`, dans cet ordre : MIN, PTS, TIR (`fgm/fga`), 3 PTS, LF, REB, PD, INT, CTR, BP, +/-. Les minutes s'écrivent en minutes entières (`34`). Les zéros s'écrivent `0`, le signe moins est `−`. Si les minutes sont introuvables, mettre `—` et le signaler.
 - `result` : `Victoire` ou `Défaite`.
 - Indice 1 : poste et conférence (`Pivot · Conférence Ouest`).
+  - Poste : celui qu'il occupe vraiment, en français courant : Meneur, Arrière, Ailier, Ailier fort, Pivot. Partir de la fiche NBA.com, mais ne jamais traduire mot à mot un poste double : « Forward-Center » ou « Center-Forward » = **Pivot** s'il joue pivot (cas le plus courant : Gafford, Lively…), sinon « Ailier fort / pivot » ; « Guard-Forward » = « Arrière / ailier » ; « Forward » seul pour un intérieur = Ailier fort. Jamais « Ailier-pivot ». En cas de doute, comparer avec la fiche ESPN et prendre le poste le plus précis.
 - Indice 2 : parcours, vérifié (`1er choix de la draft 2023`, université ou club d'avant la NBA, nombre de saisons NBA).
 - Indice 3 : **moyenne de points de la saison en cours, avant ce match** (`Moyenne cette saison : 6,8 pts en 11 matchs`), avec la même source que pour la Révélation. Pour un rookie à moins de 5 matchs, donner quand même sa moyenne réelle et le nombre de matchs. Ne pas donner l'adversaire ni le score (les matchs sont déjà affichés sur le site).
 - `why` : une ou deux phrases qui justifient le choix avec les chiffres (game score, minutes, écart à la moyenne et sa source).
