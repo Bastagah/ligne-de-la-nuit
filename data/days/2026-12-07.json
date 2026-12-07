@@ -33,12 +33,11 @@
   }
  ],
  "notes": [
-  "Stats : Rockets-Suns et Nuggets-Kings d'après les box scores Basket USA ; Knicks-Wizards d'après le box score de l'article Basket USA ; Jazz-Bucks, Wolves-Clippers et Thunder-Lakers d'après digestsports.com (rebonds offensifs comptés dans le play-by-play, totaux conformes aux « Matchup Stats »). Pages ESPN (www et miroirs) figées avant ou pendant les matchs, box scores NBA.com illisibles (JavaScript). Points = scores finaux, rebonds = off. + déf., rebonds et fautes = totaux d'équipe pour ces 6 matchs.",
-  "Magic-Cavaliers (118-105 pour Orlando, score final ESPN AU, récap ESPN et article NBA.com) : aucun box score final lisible malgré environ 40 minutes de nouvelles tentatives (ESPN www et AU figés avant ou pendant le match, digestsports.com en avant-match, NBA.com en JavaScript, pas encore de page Basket USA). Le match compte pour les pronos, mais ses joueurs n'ont pas pu être pris en compte pour les devinettes ni archivés dans data/lines.",
-  "Recoupements : MVP identique dans le journal ESPN PH ; Révélation identique dans l'article Basket USA ; Looser confirmé par NBA.com (5 derniers matchs) sauf passes/interceptions (NBA.com : 1 pd, 1 int ; digestsports : 2 pd, 0 int, retenu car conforme aux totaux d'équipe ; game score 0,6 ou 0,9, toujours le plus bas) ; Rookie et Frenchie : seule source digestsports, cohérente avec l'instantané ESPN PH du 3e quart-temps pour le Rookie.",
-  "Moyennes avant le match : MVP 24,9 en 19 (ESPN PH) ; Frenchie 5,4 en 23 (ESPN PH et page des Français de Basket USA) ; Révélation 8,9 en 19 (journal ESPN 8,4 en 17 + 2 matchs de nos archives), archives 6,6 en 9 retenues pour le classement ; Rookie 16,7 en 23 (ESPN) ; Looser 14,7 en 21 (ESPN).",
-  "Révélation : 17 pour 6,6 (×2,6, archives), devant 35 pour 15,0 (×2,3, ESPN, 5 matchs) et 18 pour 8,2 (×2,2, archives 10 matchs). Postes et parcours : fiches NBA.com et ESPN.",
-  "Frenchie : 7 Français en jeu, pas de Wembanyama, pas de bloc OVNI (le Français du Magic n'a pas pu être vérifié faute de box score). Rookie : 11 rookies en jeu.",
+  "Stats : Rockets-Suns et Nuggets-Kings d'après les box scores Basket USA ; Knicks-Wizards d'après le box score de l'article Basket USA ; Jazz-Bucks, Wolves-Clippers et Thunder-Lakers d'après digestsports.com (rebonds offensifs comptés dans le play-by-play, totaux conformes aux « Matchup Stats ») ; Cavaliers-Magic d'après le box score NBA reproduit sur disp.cc (ajouté après coup à la demande, les autres sources étant figées), conforme aux statistiques d'équipe d'ESPN AU (tirs, 3 pts, LF, rebonds, balles perdues) et aux lignes citées par ESPN et NBA.com. Points = scores finaux, rebonds = off. + déf., rebonds et fautes = totaux d'équipe pour les 7 matchs.",
+  "Recoupements : MVP identique dans le journal ESPN PH ; Looser identique dans le journal ESPN PH (pas de +/- sur cette source) ; Révélation : seule source digestsports (pages ESPN figées) ; Rookie et Frenchie : seule source digestsports, cohérente avec l'instantané ESPN PH du 3e quart-temps pour le Rookie.",
+  "Moyennes avant le match : MVP 24,9 en 19 (ESPN PH) ; Frenchie 5,4 en 23 (ESPN PH et page des Français de Basket USA) ; Révélation 15,5 en 6 (journal ESPN 15,0 en 5 + 1 match de nos archives ; moins de 8 matchs archivés) ; Rookie 16,7 en 23 (ESPN) ; Looser 7,7 en 13 (ESPN PH).",
+  "Révélation : 35 pour 15,5 (×2,3, ESPN + archives), devant 18 pour 8,2 (×2,2, archives 10 matchs) et 19 pour 8,8 (×2,2, archives 9 matchs). Postes et parcours : fiches NBA.com et ESPN.",
+  "Frenchie : 7 Français en jeu (le Français du Magic n'a pas joué), pas de Wembanyama, pas de bloc OVNI. Rookie : 11 rookies en jeu.",
   "Pronos : 4 matchs le lundi 7 décembre (calendrier ESPN, heures de l'Est converties en UTC)."
  ],
  "results": "9JiTFRkIgojIOVERtMUQTJCIsICTBxkIgojIDt0TtwUQMJCIsIiTJ1kIgojIOlUTtMUQMJCIsIyUBdlIgojILllTtMVQXJCIsICTS9kIgojIFx0QtwkUPJCIsISQUVlIgojIBRVVtwUSNJCIsISVPhkIgojIV9EStgFSQJye",
@@ -125,7 +124,7 @@
     "75a33770380b3d3c23f318a8c8ceb0e5360c1d2337a12b04be13f2af9d2aa3f0",
     "d1991c3f6dd1389af593f4ca2ae1413e79d75e127c60ad897365c21b657c2d1b"
    ],
-   "secret": "=0nIzlmdhRWL552boRnbh9iN3AzMwIzLyVWehxGcv02bj5SYi5mL3d3dv8iOzBHd0hmIgojIlxWam9mcwJCIs0lI39mciBSZoRnIgwiIzlmdhRmIgwiIzlmdhRGI552boRnbhJCIsICZhJyWgojIzRHclN2YhJCIsIiLp4EUTVEIsFmbyV3bqhCIzh2Y0FWbgkTMg4WZgMHdwBSOsQjMgoDIoNGdh1GIlxGI05WY2FGIl5mbll3bNBiLpMDL4IDI0VGIwwSMzACduFmdlRGKgUGbilmbvB3cpRGI0lWY0l6wgUmcvN2cgg3biBSZsBCdu9GZgMHajRXYtBiNgMXZkBycyVXZ1FnbpFmdgMXZsBSatJXYwBCd1FGagMXdsBHIlxGIskibp1GIwQDIuVGIzZWaz5WZmZ2bgcDI052bkByck52biVmcgYTMgwyMy8CNxACoDDyc0BHI3MDKgIDL2MDIlRGIlJ3bjNHIl1WYHJCI6ISeodnIgwSXiMHajRXYtBSOxAiblByc0BHI5wCNyAiOg42bzlWYzBSZ0RXZjBSZu5WZ59WTiACLik3ajVHduV2SgIXYwBSqDP3chBHIsITMwIDI0ZWYyRGIhxGIlRGI4l2boNGIyVWMiACLiQ3cFBSZj5WZyl6wm52bDBytCDCdvZXawByLgQncvZGIyVWaslWQisFI6Iyc05WaoJCIsIyckJXY6l2Vg42b0dmbph2chdlIgojItFWZ0JCIsIycpZXYEBSeu9Ga05WQiAiOiIXZ3NnbhJye"
+   "secret": "9JycpZXYk1Seu9Ga05WYvYzNwMDMy8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJydvJnYgUGa0JCIsIycpZXYkJCIsIycpZXYkBSeu9Ga05WYiACLiQWYisFI6Iyc0BXZjNWYiACLi4SKOB1UFBCbh5mc19maoAycoNGdh1GI5EDIuVGIzRHcgkDL0IDI6ACajRXYtBSZsBCduFmdhBSZu5WZ59WTg4SKwwSMzACe1VGZgQnbhZXZkhCIzVGduFmbnF2ZgMXZwlWdxl6wgMXZkBycyVXZ19magMXZsBSatJXYwBCd1FGagMXdsBHIlxGIskibp1GIwQDIuVGIzZWaz5WZmZ2bgcDI052bkByck52biVmcgYTMgwyMy8CNxACoDDyc0BHI3MDKgIDL2MDIlRGIlJ3bjNHIl1WYHJCI6ISeodnIgwSXiMHajRXYtBSOxAiblByc0BHI5wCNyAiOg42bzlWYzBSZ0RXZjBSZu5WZ59WTiACLik3ajVHduV2SgIXYwBSqDP3chBHIsITMwIDI0ZWYyRGIhxGIlRGI4l2boNGIyVWMiACLiQ3cFBSZj5WZyl6wm52bDBytCDCdvZXawByLgQncvZGIyVWaslWQisFI6Iyc05WaoJCIsIyckJXY6l2Vg42b0dmbph2chdlIgojItFWZ0JCIsIycpZXYEBSeu9Ga05WQiAiOiIXZ3NnbhJye"
   },
   {
    "cat": "Frenchie de la nuit",
@@ -189,31 +188,31 @@
    "line": [
     [
      "MIN",
-     "26"
+     "37"
     ],
     [
      "PTS",
-     "17"
+     "35"
     ],
     [
      "TIR",
-     "6/9"
+     "12/21"
     ],
     [
      "3 PTS",
-     "5/7"
+     "2/4"
     ],
     [
      "LF",
-     "0/0"
+     "9/10"
     ],
     [
      "REB",
-     "3"
+     "4"
     ],
     [
      "PD",
-     "2"
+     "4"
     ],
     [
      "INT",
@@ -221,24 +220,24 @@
     ],
     [
      "CTR",
-     "1"
+     "2"
     ],
     [
      "BP",
-     "0"
+     "4"
     ],
     [
      "+/-",
-     "+18"
+     "−6"
     ]
    ],
-   "result": "Victoire",
+   "result": "Défaite",
    "check": [
-    "16fd37e29c56d2b2ec82e2b53a510676652078b52d0595a85b185a361176e1f8",
-    "8cbafd348e4a3ed387a209fb5fc88a1ebaa5193291ab46f02f2bfe61b1f8df74",
-    "d17108747e922613fe66bf5b0ec450801f513b92e91d7838f0b739df9f68ba98"
+    "7248a5865a57d72057659def30a5119b5a2e27fe1c08ef30c2ff0e15d7f35cb9",
+    "c4d196805716f61318238248fbf30842f9eb235867751415e6b1770cc5acf8c3",
+    "d9065d6da185ec28758619fc14b755f740043e1060d342aacef26f459fae8d9d"
    ],
-   "secret": "=0nIz1WYpxGbpdXLlJXahlmevMzM1AzM2EzLyVWehxGcv02bj5SYi5mL3d3dv8iOzBHd0hmIgojIlxWam9mcwJCIs0lIz1WYpxGbpdHIlJXahlmeiACLiUmcpFWa6JCIsIyctFWasxWa3JyWgojIzRHclN2YhJCIsIiLpMXZ2lGajJXYgM3buBichBHIpOMdpOMbw12bjBiTQNVRgwWYuJXdvpGKgMHajRXYtBSOxAiblByc0BHI5wCOgoDIu92cpF2cgEGbgUGZgUmbuVWev1EIukyMsIzlDDCLl5mbll3btBSZkBCMsUTMgIXdvBHIzRHcgUzMgQnbhZXZkhCIzVmcvN2cgUWbhdGIzJXdlxGbpVWbgUjMgMXZsBSatJXYwBCdy9GcwFmcgM3bydGIzVHbwBSZsBCL2wiMXOMI6AyclZXaoNmchBycv5GIlRGIzh2Y0FWbgkDIzV2cgIXdzByc0BHI2wiNgUGZgUmbuVWev1GIl5WdgIXdvBHIsMmbhJGIlRGIllGdy92cg4WZg4WatBiNyAiblBSKzRHcgMDIgOMI38SNoAyc0BHI3EjIgojI5h2diACLdJycoNGdh1GI5EDIuVGIzRHcgkDL4AiOg42bzlWYzBSZ0RXZjBSZu5WZ59WTiACLiQmcvZmbhR3UgIXYwBSqDP3chBHIsEjMwIDI0ZWYyRGIhxGIlRGI4l2boNGIlBTMiACLiQ3clV3TgU2YuVmcpOsZu92QgcrwgIXZpxWaBJyWgojIzRnbphmIgwiIzJXZrFGTgMXZsV2ZuFEIz9GTiAiOi0WYlRnIgwiIz1WYpxGbpdFIlJXahlmWiAiOiIXZ3NnbhJye"
+   "secret": "=0nItFmcn5Wat42bk5WYyJ2LyQzN3IjNx8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJSbhJ3ZulmIgwiItFmcn5Wag42bk5WYyJmIgwiIpJmIbBiOiMHdwV2YjFmIgwiIukiMsIzlDDCLzVmdph2YyFGIz9mbgIXdzBSZu5WZ59WbgUGZgIDL4Aic19GcgMHdwBCOxACduFmdlRGKgMXZy92YzBSZtF2ZgMnc1VGbslWZtBSNyAyclxGIp1mchBHI0J3bwBXYyBycvJ3ZgMXdsBHIlxGIsMDLyc5wgoDIpMXZ2lGajJXYgM3buBichBHIpOMdpOMbw12bjBiTQNVRgwWYuJXdvpGKgMHajRXYtBiNg4WZgMHdwBSNsUTMgUGZgUmbuVWev1GIl5WdgIXdvBHIulWbgczMg4WZgkycyV2YuFGbggXdhBCMx8SOgwSMy8iMxgCIzRHcgUzMiAiOikHa3JCIs0lIzh2Y0FWbgYDIuVGIzRHcgUDL1EDI6AibvNXahNHIlRHdlNGIl5mbll3bNJCIsISZrVHRgIXYwBSqDP3chBHIsYTMwIDI0ZWYyRGIhxGIlRGI4l2boNGIlJjIgwiI0NXZ19EIlNmblJXqDbmbvNEI3KMIyVWaslWQisFI6Iyc05WaoJCIsIycyVGcwlGbDBSQMJCI6ISbhVGdiACLi0WYydmbJBibvRmbhJnQiAiOiIXZ3NnbhJye"
   },
   {
    "cat": "Rookie de la nuit",
@@ -302,55 +301,55 @@
    "line": [
     [
      "MIN",
-     "26"
+     "24"
     ],
     [
      "PTS",
-     "1"
+     "3"
     ],
     [
      "TIR",
-     "0/5"
+     "1/4"
     ],
     [
      "3 PTS",
-     "0/3"
+     "1/3"
     ],
     [
      "LF",
-     "1/2"
+     "0/0"
     ],
     [
      "REB",
-     "7"
-    ],
-    [
-     "PD",
-     "2"
-    ],
-    [
-     "INT",
-     "0"
-    ],
-    [
-     "CTR",
-     "2"
-    ],
-    [
-     "BP",
      "1"
     ],
     [
+     "PD",
+     "0"
+    ],
+    [
+     "INT",
+     "1"
+    ],
+    [
+     "CTR",
+     "0"
+    ],
+    [
+     "BP",
+     "5"
+    ],
+    [
      "+/-",
-     "−11"
+     "−7"
     ]
    ],
    "result": "Défaite",
    "check": [
-    "0e66633604475ead7445c5e5f987d6450c23687eccf37665e3924541a7f8f6b3",
-    "5f2b3ff4f9948e93c2053f1c2a96a1e8c1c3fb7e5894c0ffad7bfb3903b49981"
+    "0fcc97fb82556cb297b531b5055f4fb0f02e9d3ff40d0edae209b2b50e24e033",
+    "12f06bc93647b0ab92e305851db89e82f53f83bfbf85fb8b8fc3539a122b1676"
    ],
-   "secret": "==QfioXZw9Gbts2bvJnYvIzN1EDMy8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJielB3bsJCIsIielB3bsByav9mciJyWgojIzRHclN2YhJCIsIiLp4EUTVEIsFmbyV3bqhCIzh2Y0FWbgEjMg4WZgMHdwByNsQTMgoDIoNGdh1GIlxGI05WY2FGIl5mbll3bNBiLpQDLyACdlBSMsIDI05WY2VGZoAyc05WYkJXZwByclxGI6VGajByc1xGcgU3bgMXZ0Vnbp1GIwIDIgOMIzJXdlV3bqByclRGIzFmYgMXdsBHIlxGIskSMxIJiiDCL18CMgA6wgQHcgEDKgQnbp9Gcg4WdnQGIlRXahZWqDTGIl5WdgMnbhRGIulWbgYjMg4WZgYDLwASZkBSZy92YzBSZtF2RiAiOikHa3JCIs0lIzh2Y0FWbgEjMg4WZgMHdwByNsQTMgoDIu92cpF2cgUGd0V2YgUmbuVWev1kIgwiIBJkTg42bzlWYzBSZ5EDIsQmcvZmbhR3UgIXYwBSqDP3chBHIsgDMwIDI0ZWYyRGIhxGIlRGI4l2boNGIlBTMiACLiQ3clV3TgU2YuVmcpOsZu92QgcrwgQ3b2lGUisFI6Iyc05WaoJCIsIycyVGcwlGbDBSQMJCI6ISbhVGdiACLioXZw9GTgs2bvJnQiAiOiIXZ3NnbhJye"
+   "secret": "=0nIu92c5RXLu9Gb5FmavEDOyIDN2EzLyVWehxGcv02bj5SYi5mL3d3dv8iOzBHd0hmIgojIlxWam9mcwJCIs0lIu92c5RnIgwiIu92c5RHIu9Gb5FmaisFI6Iyc0BXZjNWYiACLi4SKIBFIOB1UFBCbh5mc19maoAycoNGdh1GIzEDIuVGIzRHcgcDL3AiOgg2Y0FWbgUGbgQnbhZXYgUmbuVWev1EIukSMsIDI0VGI2wCMgQnbhZXZkhCIzRnbhRmclBHIzVGbgoXZoNGIzVHbwBSdvByclRXdulWbgAjMgA6wgMnc1VWdvpGIzVGZgMXYiByc1xGcgUGbgwSK3IJiiDCLzVWdkJXZwByclxGbhJGI1ACL08SMgA6wgMHdwByMoASZ0lWYml6wkBSZuVHIz5WYkBibp1GI0IDIuVGI5wyMSio4gUGZgUmcvN2cgUWbhdkIgojI5h2diACLdJycoNGdh1GIzEDIuVGIzRHcgcDL3AiOg42bzlWYzBSZ0RXZjBSZu5WZ59WTiACLiEWauJ3bmlGbhNEIyFGcgk6wzNXYwBCL0IDMyACdmFmckBSYsBSZkBCep9GajBSZwIjIgwiI0NXRgU2YuVmcpOsZu92QgcrwgIXZpxWahByLgUmcoOcayJXQisFI6Iyc05WaoJCIsIycyVWasFmdhNEIk5WYsVmdlx2QiAiOi0WYlRnIgwiIu92c5RFIu9Gb5FmSiAiOiIXZ3NnbhJye"
   }
  ]
 }
