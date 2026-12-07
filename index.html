@@ -62,10 +62,17 @@ select { font-family: var(--display); font-weight: 700; letter-spacing: .08em; t
 .pill span { padding: 4px 12px; color: #fff; display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
 .pill span s { width: 8px; height: 8px; border-radius: 50%; text-decoration: none; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
 @media (max-width: 560px) {
-  .matchups { display: grid; grid-template-columns: 1fr 1fr; }
-  .matchups h2 { grid-column: 1 / -1; }
-  .pill { font-size: 15px; }
-  .pill span { flex: 1; justify-content: center; padding: 4px 8px; }
+  .topbar > *, .kicker > * { min-width: 0; max-width: 100%; }
+  .kicker select { width: 100%; font-size: 13px; letter-spacing: .04em; }
+  /* Téléphone : les matchs de la nuit restent figés en haut de l'écran, en version compacte */
+  .matchups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; position: sticky; top: 0; z-index: 20;
+    background: var(--paper); margin: 0 -14px; padding: 8px 14px; box-shadow: 0 6px 10px -8px rgba(0,0,0,.35); }
+  .matchups:empty { display: none; }
+  .matchups h2 { grid-column: 1 / -1; font-size: 11px; }
+  .pill { font-size: 12px; letter-spacing: .03em; }
+  .pill span { flex: 1; justify-content: center; padding: 3px 3px; gap: 3px; }
+  .pill span s { width: 6px; height: 6px; }
+  .pill i { padding: 3px 3px; font-size: 10px; }
 }
 .pill i { font-style: normal; background: #16191d; color: var(--led); padding: 4px 6px; display: flex; align-items: center; font-family: var(--body); font-weight: 800; font-size: 12px; }
 .cell { border: 1px solid #2a2d31; border-radius: 3px; padding: 6px 6px 4px; text-align: center; background: rgba(0,0,0,.35); }
