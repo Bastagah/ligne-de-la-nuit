@@ -335,7 +335,7 @@ async function loadDay(id) {
   document.getElementById("games").textContent = day.games + " matchs";
   const mu = document.getElementById("matchups");
   mu.replaceChildren(...(day.matchups && day.matchups.length ? [el("h2", {}, "Les matchs de la nuit")].concat(day.matchups.map(pillEl)) : []));
-  document.getElementById("footer").replaceChildren(...(day.notes || []).map(n => el("span", {}, n)));
+  renderFooter();
   await refreshScores();
 }
 async function refreshScores() {
@@ -725,8 +725,18 @@ function renderBoardOld() {
     : "Classement à jour, journée du jour comprise.");
 }
 
+function renderFooter() {
+  if (!day) return;
+  // Notes de fabrication (sources, moyennes, choix) : elles donnent des indices, donc visibles seulement
+  // une fois toutes ses devinettes de la journée terminées, ou le lendemain.
+  const notesOk = parisToday() > day.id || (me && finishedDay(me, day.id));
+  document.getElementById("footer").replaceChildren(...(!day.notes || !day.notes.length ? []
+    : notesOk ? [el("span", {}, el("b", {}, "Coulisses de la journée")), ...day.notes.map(n => el("span", {}, n))]
+    : [el("span", {}, "Les coulisses de la journée (sources, moyennes, choix des joueurs) s'affichent une fois tes devinettes terminées.")]));
+}
 function render() {
   renderWho();
+  renderFooter();
   const main = document.getElementById("main");
   const parts = [];
   if (!me) parts.push(loginCard());
