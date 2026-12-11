@@ -283,7 +283,14 @@ function closeEnough(g, accepts) {
   if (bareSuffix(g)) return false;
   const gs = [g, g.replace(SUFFIX, "").trim()].filter(Boolean);
   const as = (accepts || []).filter(a => !bareSuffix(a)).flatMap(a => [a, a.replace(SUFFIX, "").trim()]).filter(Boolean);
-  return gs.some(x => as.some(a => lev(x, a) <= tolerance(a.length) || lev(x.replace(/ /g, ""), a.replace(/ /g, "")) <= tolerance(a.length)));
+  if (gs.some(x => as.some(a => lev(x, a) <= tolerance(a.length) || lev(x.replace(/ /g, ""), a.replace(/ /g, "")) <= tolerance(a.length)))) return true;
+  // Nom partiel : « Anthony Towns » pour Karl-Anthony Towns. Chaque mot tapé doit correspondre à un mot du nom complet,
+  // et le nom de famille doit y être.
+  const full = as.filter(a => a.includes(" ")).sort((x, y) => y.length - x.length)[0];
+  if (!full) return false;
+  const fw = full.split(" "); const last = fw[fw.length - 1];
+  const near = (w, v) => lev(w, v) <= tolerance(v.length);
+  return gs.some(x => { const xw = x.split(" "); return xw.length > 1 && xw.every(w => fw.some(v => near(w, v))) && xw.some(w => near(w, last)); });
 }
 const unhide = s => JSON.parse(decodeURIComponent(escape(atob([...s].reverse().join("")))));
 function el(tag, attrs, ...kids) {
