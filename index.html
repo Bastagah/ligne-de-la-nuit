@@ -688,6 +688,19 @@ function renderBoard() {
     : "À jour.");
 }
 
+function pronoTotals(p, nights) {
+  let pts = 0, right = 0, total = 0;
+  nights.forEach(id => {
+    const sc = pronoScore(p, id); if (!sc || !sc.played) return; pts += sc.bonus;
+    const w = unhide(allDays[id].results); const m = myPicks(p, id);
+    Object.keys(w).forEach(g => { if (m[g]) { total++; if (m[g] === w[g]) right++; } });
+  });
+  return { pts, right, total, pct: total ? 100 * right / total : null };
+}
+// Classement pronos : d'abord le % de bons pronos, puis les points
+const byPct = (a, b) => (b.pct ?? -1) - (a.pct ?? -1) || b.pts - a.pts || b.right - a.right;
+const GEM_START = "2026-12-07"; // 💎 comptées à partir de cette semaine (pas de rétroactif)
+
 // ---------- classement des pronos seuls (points bonus, bons pronos, % sur les matchs pronostiqués)
 function renderPronoBoard() {
   const latest = latestId(); if (!latest) return;
@@ -695,35 +708,26 @@ function renderPronoBoard() {
   document.getElementById("ptab-week").classList.toggle("on", pronoTab === "week");
   document.getElementById("ptab-all").classList.toggle("on", pronoTab === "all");
   const nights = Object.keys(allDays).filter(id => allDays[id].results && dayRevealed(id) && (pronoTab === "all" || (id >= ws && id <= we)));
-  const rows = PLAYERS.map(p => {
-    let pts = 0, right = 0, total = 0, played = 0;
-    nights.forEach(id => {
-      const sc = pronoScore(p, id); if (!sc || !sc.played) return;
-      played++; pts += sc.bonus;
-      const w = unhide(allDays[id].results); const m = myPicks(p, id);
-      Object.keys(w).forEach(g => { if (m[g]) { total++; if (m[g] === w[g]) right++; } });
-    });
-    return { p, pts, right, total, played, pct: total ? Math.round(100 * right / total) : null };
-  }).sort((a, b) => b.pts - a.pts || (b.pct ?? -1) - (a.pct ?? -1) || b.right - a.right);
+  const rows = PLAYERS.map(p => Object.assign({ p }, pronoTotals(p, nights))).sort(byPct);
   const tal = talisman(latest);
-  // 💎 : vainqueur(s) aux points pronos de chaque semaine terminée (égalité = gemme partagée)
+  // 💎 : meilleur % de la semaine (départage aux points), semaines terminées depuis GEM_START
   const gems = Object.fromEntries(PLAYERS.map(p => [p, 0]));
-  [...new Set(Object.keys(allDays).filter(id => allDays[id].results).map(weekStart))].filter(w => addDays(w, 6) < parisToday()).forEach(w => {
-    const tot = PLAYERS.map(p => [p, Object.keys(allDays).filter(id => id >= w && id <= addDays(w, 6) && allDays[id].results)
-      .reduce((t, id) => { const sc = pronoScore(p, id); return t + (sc ? sc.bonus : 0); }, 0)]);
-    const best = Math.max(...tot.map(x => x[1])); if (best > 0) tot.filter(x => x[1] === best).forEach(x => gems[x[0]]++);
+  [...new Set(Object.keys(allDays).filter(id => allDays[id].results).map(weekStart))].filter(w => w >= GEM_START && addDays(w, 6) < parisToday()).forEach(w => {
+    const ns = Object.keys(allDays).filter(id => id >= w && id <= addDays(w, 6) && allDays[id].results);
+    const t = PLAYERS.map(p => Object.assign({ p }, pronoTotals(p, ns))).filter(x => x.total).sort(byPct);
+    if (t.length) t.filter(x => byPct(x, t[0]) === 0).forEach(x => gems[x.p]++);
   });
   document.getElementById("pscores").replaceChildren(...rows.map((r, i) => el("tr", {},
     el("td", { class: "rank" }, String(i + 1)),
     el("td", {}, r.p, gems[r.p] ? el("span", { class: "trophy", title: "Semaines de pronos gagnées" }, "💎 " + gems[r.p]) : null,
       tal.holders.includes(r.p) ? el("span", { class: "trophy", title: "Talisman : dernier BINGO prono" }, "🧿") : null),
     el("td", { class: "sub" }, r.total ? r.right + "/" + r.total : "—"),
-    el("td", { class: "sub" }, r.pct == null ? "—" : r.pct + " %"),
+    el("td", { class: "sub" }, r.pct == null ? "—" : Math.round(r.pct) + " %"),
     el("td", { class: "pts" }, String(r.pts)))));
   const fmt = id => { const dt = dParse(id); return dt.getUTCDate() + "/" + (dt.getUTCMonth() + 1); };
   const hiddenLatest = allDays[latest] && allDays[latest].results && !dayRevealed(latest) && (pronoTab === "all" || (latest >= ws && latest <= we));
   document.getElementById("pboard-note").textContent = (pronoTab === "week" ? "Semaine du " + fmt(ws) + " au " + fmt(we) + ". " : "Depuis le début. ")
-    + nights.length + " nuit" + (nights.length > 1 ? "s" : "") + " comptée" + (nights.length > 1 ? "s" : "") + ". Pts = bonus pronos (5 / 3 / 1). % = bons pronos sur les seuls matchs pronostiqués. 💎 = semaines de pronos gagnées."
+    + nights.length + " nuit" + (nights.length > 1 ? "s" : "") + " comptée" + (nights.length > 1 ? "s" : "") + ". Classement au % de bons pronos (sur les seuls matchs pronostiqués), départagé aux points (5 / 3 / 1). 💎 = semaine gagnée, à partir de la semaine du 7/12."
     + (hiddenLatest ? " Résultats de la nuit dernière comptés quand tout le monde a fini, ou à minuit." : "");
 }
 
