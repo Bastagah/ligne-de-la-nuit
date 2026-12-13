@@ -714,7 +714,9 @@ function renderPronoBoard() {
   const gems = Object.fromEntries(PLAYERS.map(p => [p, 0]));
   [...new Set(Object.keys(allDays).filter(id => allDays[id].results).map(weekStart))].filter(w => w >= GEM_START && addDays(w, 6) < parisToday()).forEach(w => {
     const ns = Object.keys(allDays).filter(id => id >= w && id <= addDays(w, 6) && allDays[id].results);
-    const t = PLAYERS.map(p => Object.assign({ p }, pronoTotals(p, ns))).filter(x => x.total).sort(byPct);
+    // Seuil : avoir pronostiqué TOUS les matchs de la semaine
+    const games = ns.reduce((n, id) => n + Object.keys(unhide(allDays[id].results)).length, 0);
+    const t = PLAYERS.map(p => Object.assign({ p }, pronoTotals(p, ns))).filter(x => x.total && x.total === games).sort(byPct);
     if (t.length) t.filter(x => byPct(x, t[0]) === 0).forEach(x => gems[x.p]++);
   });
   document.getElementById("pscores").replaceChildren(...rows.map((r, i) => el("tr", {},
@@ -727,7 +729,7 @@ function renderPronoBoard() {
   const fmt = id => { const dt = dParse(id); return dt.getUTCDate() + "/" + (dt.getUTCMonth() + 1); };
   const hiddenLatest = allDays[latest] && allDays[latest].results && !dayRevealed(latest) && (pronoTab === "all" || (latest >= ws && latest <= we));
   document.getElementById("pboard-note").textContent = (pronoTab === "week" ? "Semaine du " + fmt(ws) + " au " + fmt(we) + ". " : "Depuis le début. ")
-    + nights.length + " nuit" + (nights.length > 1 ? "s" : "") + " comptée" + (nights.length > 1 ? "s" : "") + ". Classement au % de bons pronos (sur les seuls matchs pronostiqués), départagé aux points (5 / 3 / 1). 💎 = semaine gagnée, à partir de la semaine du 7/12."
+    + nights.length + " nuit" + (nights.length > 1 ? "s" : "") + " comptée" + (nights.length > 1 ? "s" : "") + ". Classement au % de bons pronos (sur les seuls matchs pronostiqués), départagé aux points (5 / 3 / 1). 💎 = semaine gagnée (meilleur %, à condition d'avoir pronostiqué tous les matchs de la semaine), à partir de la semaine du 7/12."
     + (hiddenLatest ? " Résultats de la nuit dernière comptés quand tout le monde a fini, ou à minuit." : "");
 }
 
