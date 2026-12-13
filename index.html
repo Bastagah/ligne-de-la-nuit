@@ -209,6 +209,17 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule)
         <tbody id="scores"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody>
       </table>
       <p class="note" id="board-note"></p>
+
+      <h2 class="sec">Classement pronos</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="ptab-week" class="tab on">Semaine</button>
+        <button type="button" role="tab" id="ptab-all" class="tab">Général</button>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Joueur</th><th class="pts">Bons</th><th class="pts">%</th><th class="pts">Pts</th></tr></thead>
+        <tbody id="pscores"></tbody>
+      </table>
+      <p class="note" id="pboard-note"></p>
     </div>
     <div>
       <h2 class="sec">Règles</h2>
@@ -222,6 +233,9 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule)
           <tr><td>Malus par série de 4 essais ratés</td><td class="pts">−1</td></tr>
           <tr><td>Une bonne réponse rapporte toujours au moins</td><td class="pts">1</td></tr>
           <tr><td>Abandon</td><td class="pts">0</td></tr>
+          <tr><td>Pronos : grille parfaite</td><td class="pts">+5</td></tr>
+          <tr><td>Pronos : 1 erreur</td><td class="pts">+3</td></tr>
+          <tr><td>Pronos : 2 erreurs</td><td class="pts">+1</td></tr>
         </tbody>
       </table>
       <p class="note">Essais illimités. Le nom de famille suffit, et les petites fautes d’orthographe sont acceptées (accents et majuscules sans importance).</p>
@@ -334,7 +348,7 @@ async function sbAll(path) {
 /* ---------- état ---------- */
 let me = store.get("me", null);
 const SEASON_START = "2026-11-13";
-let allGuesses = [], latestCount = 0, allDays = {}, picks = [], boardTab = "week", picksOpen = false, recapWs = null;
+let allGuesses = [], latestCount = 0, allDays = {}, picks = [], boardTab = "week", pronoTab = "week", picksOpen = false, recapWs = null;
 const parisToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(new Date());
 let days = [], day = null, guesses = [], board = [];
 
@@ -674,6 +688,37 @@ function renderBoard() {
     : "À jour.");
 }
 
+// ---------- classement des pronos seuls (points bonus, bons pronos, % sur les matchs pronostiqués)
+function renderPronoBoard() {
+  const latest = latestId(); if (!latest) return;
+  const ref = day ? day.id : latest; const ws = weekStart(ref); const we = addDays(ws, 6);
+  document.getElementById("ptab-week").classList.toggle("on", pronoTab === "week");
+  document.getElementById("ptab-all").classList.toggle("on", pronoTab === "all");
+  const nights = Object.keys(allDays).filter(id => allDays[id].results && dayRevealed(id) && (pronoTab === "all" || (id >= ws && id <= we)));
+  const rows = PLAYERS.map(p => {
+    let pts = 0, right = 0, total = 0, played = 0;
+    nights.forEach(id => {
+      const sc = pronoScore(p, id); if (!sc || !sc.played) return;
+      played++; pts += sc.bonus;
+      const w = unhide(allDays[id].results); const m = myPicks(p, id);
+      Object.keys(w).forEach(g => { if (m[g]) { total++; if (m[g] === w[g]) right++; } });
+    });
+    return { p, pts, right, total, played, pct: total ? Math.round(100 * right / total) : null };
+  }).sort((a, b) => b.pts - a.pts || (b.pct ?? -1) - (a.pct ?? -1) || b.right - a.right);
+  const tal = talisman(latest);
+  document.getElementById("pscores").replaceChildren(...rows.map((r, i) => el("tr", {},
+    el("td", { class: "rank" }, String(i + 1)),
+    el("td", {}, r.p, tal.holders.includes(r.p) ? el("span", { class: "trophy", title: "Talisman : dernier BINGO prono" }, "🧿") : null),
+    el("td", { class: "sub" }, r.total ? r.right + "/" + r.total : "—"),
+    el("td", { class: "sub" }, r.pct == null ? "—" : r.pct + " %"),
+    el("td", { class: "pts" }, String(r.pts)))));
+  const fmt = id => { const dt = dParse(id); return dt.getUTCDate() + "/" + (dt.getUTCMonth() + 1); };
+  const hiddenLatest = allDays[latest] && allDays[latest].results && !dayRevealed(latest) && (pronoTab === "all" || (latest >= ws && latest <= we));
+  document.getElementById("pboard-note").textContent = (pronoTab === "week" ? "Semaine du " + fmt(ws) + " au " + fmt(we) + ". " : "Depuis le début. ")
+    + nights.length + " nuit" + (nights.length > 1 ? "s" : "") + " comptée" + (nights.length > 1 ? "s" : "") + ". Pts = bonus pronos (5 / 3 / 1). % = bons pronos sur les seuls matchs pronostiqués."
+    + (hiddenLatest ? " Résultats de la nuit dernière comptés quand tout le monde a fini, ou à minuit." : "");
+}
+
 // ---------- récap de la semaine : qui a été cité dans chaque catégorie
 function renderRecap() {
   const box = document.getElementById("recap"); const latest = latestId();
@@ -754,6 +799,7 @@ function render() {
   main.replaceChildren(...parts);
   renderPronos();
   renderBoard();
+  renderPronoBoard();
   renderRecap();
 }
 
@@ -780,6 +826,8 @@ async function start() {
   window.matchMedia("(max-width: 560px)").addEventListener("change", () => renderRecap());
   document.getElementById("tab-week").addEventListener("click", () => { boardTab = "week"; render(); });
   document.getElementById("tab-all").addEventListener("click", () => { boardTab = "all"; render(); });
+  document.getElementById("ptab-week").addEventListener("click", () => { pronoTab = "week"; render(); });
+  document.getElementById("ptab-all").addEventListener("click", () => { pronoTab = "all"; render(); });
   if (days.length) {
     await Promise.all(days.map(async d => {
       try { allDays[d.id] = await (await fetch("data/days/" + d.id + ".json", { cache: "no-store" })).json(); } catch (e) {}
