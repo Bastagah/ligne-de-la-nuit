@@ -276,21 +276,24 @@ function lev(a, b) {
 }
 // Tolérance aux fautes : 1 lettre jusqu'à 5 lettres, 2 jusqu'à 10, 3 au-delà
 const tolerance = len => len <= 5 ? 1 : len <= 10 ? 2 : 3;
+// Par mot : aucune faute sur les mots courts (4 lettres max), 1 jusqu'à 7 lettres, 2 jusqu'à 11, 3 au-delà
+const wordTol = len => len <= 4 ? 0 : len <= 7 ? 1 : len <= 11 ? 2 : 3;
 // Suffixes (Jr, Sr, II...) : facultatifs dans la réponse, et jamais acceptés seuls
 const SUFFIX = /(^| )(jr|sr|ii|iii|iv)$/;
 const bareSuffix = g => /^(jr|sr|ii|iii|iv)$/.test(g);
 function closeEnough(g, accepts) {
+  // Comparaison mot à mot : chaque mot a sa propre tolérance, pour accepter les fautes de frappe
+  // sans accepter un autre joueur au nom proche (Murphy ≠ Murray, Jalen ≠ Jamal).
   if (bareSuffix(g)) return false;
-  const gs = [g, g.replace(SUFFIX, "").trim()].filter(Boolean);
-  const as = (accepts || []).filter(a => !bareSuffix(a)).flatMap(a => [a, a.replace(SUFFIX, "").trim()]).filter(Boolean);
-  if (gs.some(x => as.some(a => lev(x, a) <= tolerance(a.length) || lev(x.replace(/ /g, ""), a.replace(/ /g, "")) <= tolerance(a.length)))) return true;
-  // Nom partiel : « Anthony Towns » pour Karl-Anthony Towns. Chaque mot tapé doit correspondre à un mot du nom complet,
-  // et le nom de famille doit y être.
-  const full = as.filter(a => a.includes(" ")).sort((x, y) => y.length - x.length)[0];
-  if (!full) return false;
-  const fw = full.split(" "); const last = fw[fw.length - 1];
-  const near = (w, v) => lev(w, v) <= tolerance(v.length);
-  return gs.some(x => { const xw = x.split(" "); return xw.length > 1 && xw.every(w => fw.some(v => near(w, v))) && xw.some(w => near(w, last)); });
+  const strip = x => x.replace(SUFFIX, "").trim();
+  const gw = strip(g).split(" ").filter(Boolean); if (!gw.length) return false;
+  const near = (w, v) => lev(w, v) <= wordTol(v.length);
+  return (accepts || []).filter(a => !bareSuffix(a)).map(strip).filter(Boolean).some(a => {
+    const aw = a.split(" "); const last = aw[aw.length - 1];
+    if (lev(gw.join(""), aw.join("")) <= Math.min(1, wordTol(aw.join("").length))) return true; // espaces / tirets mal placés
+    if (gw.length === 1) return near(gw[0], aw.length === 1 ? aw[0] : last);
+    return gw.every(w => aw.some(v => near(w, v))) && gw.some(w => near(w, last));
+  });
 }
 const unhide = s => JSON.parse(decodeURIComponent(escape(atob([...s].reverse().join("")))));
 function el(tag, attrs, ...kids) {
