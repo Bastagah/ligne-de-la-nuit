@@ -52,6 +52,29 @@ def hide(obj) -> str:
     raw = base64.b64encode(json.dumps(obj, ensure_ascii=False).encode()).decode()
     return raw[::-1]
 
+
+CATS = ["mvp", "frenchie", "revelation", "rookie", "looser", "perdant magnifique", "defenseur"]
+def check_spoilers(riddles):
+    """Le texte d'une devinette (indices, explication ; la description fixe de la catégorie est exclue) ne doit jamais nommer la réponse d'une autre
+    devinette du jour, ni parler d'une autre catégorie : sinon il spoile l'autre devinette."""
+    errors = []
+    for i, r in enumerate(riddles):
+        text = " " + norm(" ".join([r.get("why", ""), r.get("result", "")] + list(r["hints"]))) + " "
+        own = norm(r["cat"])
+        for j, o in enumerate(riddles):
+            if j == i:
+                continue
+            names = name_variants(o["answer"]) | {norm(x) for x in o.get("accepts", [])}
+            for w in {x for x in names if len(x) >= 4}:
+                if f" {w} " in text:
+                    errors.append(f"devinette {i+1} ({r['cat']}) nomme « {o['answer']} », réponse de la devinette {j+1}")
+        why = " " + norm(r.get("why", "")) + " "
+        for c in CATS:
+            if f" {c} " in why and c not in own:
+                errors.append(f"devinette {i+1} ({r['cat']}) parle d'une autre catégorie (« {c} »)")
+    if errors:
+        raise SystemExit("SPOIL – réécris ces textes sans nommer les autres réponses ni les autres catégories :\n- " + "\n- ".join(sorted(set(errors))))
+
 def main(path):
     raw = json.loads(Path(path).read_text())
     assert 3 <= len(raw["riddles"]) <= 5, "il faut 5 devinettes (3 ou 4 pour les anciens jours)"
@@ -87,6 +110,7 @@ def main(path):
                             "accepts": sorted(a for a in accepts if a),
                             "profile": r.get("profile", "")}),
         })
+    check_spoilers(raw["riddles"])
     (ROOT / "data/days" / f"{out['id']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     idx_path = ROOT / "data/days.json"
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
