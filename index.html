@@ -448,6 +448,17 @@ function alienBanner(r) {
     el("p", {}, "Wemby est un alien avant d'être français : pas de point pour lui. Voici le vrai Frenchie de la nuit, à toi de jouer."));
 }
 
+// Ordre des indices tiré au sort pour chaque devinette et chaque jour, identique pour tous les joueurs
+// (graine = date + numéro de devinette). À partir du 21/12 ; avant, ordre d'origine.
+const SHUFFLE_FROM = "2026-12-21";
+function hintOrder(dayId, i, n) {
+  const idx = Array.from({ length: n }, (_, k) => k);
+  if (dayId < SHUFFLE_FROM) return idx;
+  let h = 2166136261; for (const c of dayId + "#" + i) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  for (let k = n - 1; k > 0; k--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (k + 1); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  return idx;
+}
+
 function renderRiddle(r, i) {
   if (r.alien && me && !store.get(alienKey(i), false) && !statusOf(me, i).a.length) return renderAlienStage(r, i);
   const sec = unhide(r.secret);
@@ -461,7 +472,7 @@ function renderRiddle(r, i) {
   card.append(lineBoard(r.line, r.result));
 
   const body = el("div", { class: "r-body" });
-  if (used > 0) body.append(el("ul", { class: "hints" }, ...sec.hints.slice(0, used).map((h, j) => el("li", {}, el("span", {}, "INDICE " + (j + 1)), h))));
+  if (used > 0) body.append(el("ul", { class: "hints" }, ...hintOrder(day.id, i, sec.hints.length).map(k => sec.hints[k]).slice(0, used).map((h, j) => el("li", {}, el("span", {}, "INDICE " + (j + 1)), h))));
 
   if (st && !st.done) {
     const malus = Math.floor(st.wrong.length / 4);
