@@ -163,6 +163,7 @@ td.sub { color: var(--muted); font-size: 14px; text-align: right; }
 .recap td.cat, .recap th:first-child { position: sticky; left: 0; background: var(--paper); z-index: 1; }
 .recap td.cat { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .recap td.hid { color: var(--muted); }
+.recap .rtag { color: var(--muted); font-size: .8em; letter-spacing: .04em; white-space: nowrap; }
 /* ---------- téléphone */
 .wrap > * { min-width: 0; }
 select { max-width: 100%; }
@@ -745,26 +746,31 @@ function renderPronoBoard() {
 }
 
 // ---------- récap de la semaine : qui a été cité dans chaque catégorie
+const SHORT = { "MVP": "MVP", "Frenchie": "FR", "Révélation": "RÉV", "Rookie": "ROOK", "Tournante": "5E", "Looser": "LOOS", "Défensif": "DÉF", "Défenseur": "DÉF", "Clutch": "CLUT", "6e homme": "6E" };
 function renderRecap() {
   const box = document.getElementById("recap"); const latest = latestId();
   if (!latest || !day) { box.replaceChildren(); return; }
   const cur = weekStart(latest); const first = weekStart(Object.keys(allDays).sort()[0]);
   const ws = recapWs && recapWs >= first && recapWs <= cur ? recapWs : cur; const ids = Array.from({ length: 7 }, (_, k) => addDays(ws, k));
   const catName = c => c.replace(/ de la nuit$/i, "");
-  const cats = []; ids.forEach(id => (allDays[id] ? allDays[id].riddles : []).forEach(r => { if (!cats.includes(catName(r.cat))) cats.push(catName(r.cat)); }));
+  // La 5e devinette change de catégorie chaque jour (Looser, Défensif, Clutch, 6e homme) : une seule ligne « Tournante ».
+  // Un remplaçant du Frenchie (2e position) reste dans la ligne Frenchie.
+  const ROT = ["Looser", "Défensif", "Défenseur", "Clutch", "6e homme"];
+  const key = (r, k) => k === 1 && ROT.includes(catName(r.cat)) ? "Frenchie" : ROT.includes(catName(r.cat)) ? "Tournante" : catName(r.cat);
+  const cats = []; ids.forEach(id => (allDays[id] ? allDays[id].riddles : []).forEach((r, k) => { if (!cats.includes(key(r, k))) cats.push(key(r, k)); }));
   if (!cats.length) { box.replaceChildren(); return; }
   const shown = (id, k) => id < latest || parisToday() > id || (me && allGuesses.some(g => g.day === id && g.player === me && g.riddle === k + 1 && (g.correct || g.guess === ABANDON)));
   const count = {};
   const cell = (c, id) => {
-    const d = allDays[id]; const k = d ? d.riddles.findIndex(r => catName(r.cat) === c) : -1;
+    const d = allDays[id]; const k = d ? d.riddles.findIndex((r, kk) => key(r, kk) === c) : -1;
     if (k < 0) return el("td", { class: "hid" }, "");
     if (!shown(id, k)) return el("td", { class: "hid" }, "?");
     const name = unhide(d.riddles[k].secret).answer; count[name] = (count[name] || 0) + 1;
-    return el("td", {}, name.replace(/ Jr\.?$/, "").split(" ").slice(-1)[0]);
+    const tag = c === "Tournante" || (c === "Frenchie" && catName(d.riddles[k].cat) !== "Frenchie") ? catName(d.riddles[k].cat) : null;
+    return el("td", { title: catName(d.riddles[k].cat) }, name.replace(/ Jr\.?$/, "").split(" ").slice(-1)[0], tag ? el("small", { class: "rtag" }, " " + (SHORT[tag] || tag)) : null);
   };
   // Téléphone : jours en lignes, catégories en colonnes (le tableau tient dans l'écran, le glissement change de semaine)
   const narrow = window.matchMedia("(max-width: 560px)").matches;
-  const SHORT = { "MVP": "MVP", "Frenchie": "FR", "Révélation": "RÉV", "Rookie": "ROOK", "Looser": "LOOS" };
   const head = narrow ? [el("th", {}, ""), ...cats.map(c => el("th", { title: c }, SHORT[c] || c.slice(0, 4)))]
                       : [el("th", {}, ""), ...ids.map((id, k) => el("th", {}, DOW[k] + " " + dParse(id).getUTCDate()))];
   const rows = narrow ? ids.map((id, k) => el("tr", {}, el("td", { class: "cat" }, DOW[k], el("br"), String(dParse(id).getUTCDate())), ...cats.map(c => cell(c, id))))

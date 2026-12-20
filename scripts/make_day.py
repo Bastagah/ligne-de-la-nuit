@@ -53,7 +53,7 @@ def hide(obj) -> str:
     return raw[::-1]
 
 
-CATS = ["mvp", "frenchie", "revelation", "rookie", "looser", "perdant magnifique", "defenseur"]
+CATS = ["mvp", "frenchie", "revelation", "rookie", "looser", "perdant magnifique", "defenseur", "defensif", "clutch", "6e homme", "sixieme homme"]
 def check_spoilers(riddles):
     """Le texte d'une devinette (indices, explication ; la description fixe de la catégorie est exclue) ne doit jamais nommer la réponse d'une autre
     devinette du jour, ni parler d'une autre catégorie : sinon il spoile l'autre devinette."""

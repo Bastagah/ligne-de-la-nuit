@@ -31,15 +31,26 @@ Ce fichier est le mode d'emploi de la tâche programmée qui tourne chaque matin
   `PTS + 0,4×FGM − 0,7×FGA − 0,4×(FTA − FTM) + 0,7×OREB + 0,3×DREB + STL + 0,7×AST + 0,7×BLK − 0,4×PF − TOV`
 
 ## 2. Choisir les 5 devinettes (un joueur ne peut apparaître qu'une fois)
-Ordre de sélection : MVP, Frenchie, Rookie, Looser, puis Révélation. Ordre d'affichage dans le fichier : MVP, Frenchie, Révélation, Rookie, Looser.
+Ordre de sélection : MVP, Frenchie, Rookie, 5e devinette (catégorie tournante), puis Révélation. Ordre d'affichage dans le fichier : MVP, Frenchie, Révélation, Rookie, 5e devinette.
 Égalité au game score (MVP, Frenchie, Rookie, perdant magnifique) : départager au meilleur +/-, puis au plus de points ; l'écrire dans `why` et dans `notes`.
 
 1. **MVP de la nuit** : le plus haut game score parmi les joueurs des équipes gagnantes.
-2. **Frenchie de la nuit** : le plus haut game score parmi les joueurs de `data/french.json`, hors MVP **et hors Victor Wembanyama**. Si aucun Français n'a joué, remplacer par **Défenseur de la nuit** (plus haut total interceptions + contres, départage au game score).
+2. **Frenchie de la nuit** : le plus haut game score parmi les joueurs de `data/french.json`, hors MVP **et hors Victor Wembanyama**. Si aucun Français éligible n'a joué, remplacer par la catégorie tournante **classée 2e** à l'étape 4 (voir plus bas), avec son joueur (hors joueurs déjà choisis).
    - **Règle OVNI** : si Wembanyama a le plus haut game score des Français (et n'est pas déjà MVP), ajouter à la devinette du Frenchie un bloc `alien` avec sa ligne (format décrit dans `scripts/make_day.py`). Sur le site, sa ligne est à deviner d'abord, pour 0 point ; puis « OVNI détecté » s'affiche et le vrai Frenchie (le Français suivant) apparaît. Sinon, pas de bloc `alien`.
    - `desc` du Frenchie : « La meilleure ligne d'un joueur français (Wembanyama exclu : alien avant d'être français). »
 3. **Rookie de la nuit** : le plus haut game score parmi les joueurs de `data/rookies.json`, hors joueurs déjà choisis. Si aucun rookie n'a joué, remplacer par **Le perdant magnifique** : le meilleur game score parmi les joueurs des équipes perdantes, hors joueurs déjà choisis.
-4. **Looser de la nuit** : parmi les joueurs ayant joué **au moins 20 minutes dans une défaite**, hors joueurs déjà choisis, le **plus bas game score**. Départage : le plus mauvais +/-.
+4. **5e devinette : catégorie tournante.** Chaque jour, une seule de ces 4 catégories (hors joueurs déjà choisis) :
+   - **Looser de la nuit** : parmi les joueurs ayant joué **au moins 20 minutes dans une défaite**, le **plus bas game score**. Départage : le plus mauvais +/-. `desc` : « Le plus bas game score parmi les joueurs ayant joué au moins 20 minutes dans une défaite. »
+   - **Défensif de la nuit** : le plus haut **score défensif = 3 × interceptions + 2 × contres + 1 × déviations** (deflections). Les déviations viennent des stats « hustle » de NBA.com pour ce match ; si elles sont introuvables, calculer sans elles pour tous les joueurs et l'écrire dans `notes`. Départage : game score. `desc` : « Le meilleur score défensif : 3 × interceptions + 2 × contres + déviations. »
+   - **Clutch de la nuit** : parmi les joueurs des **équipes gagnantes**, le plus haut **game score calculé sur le 4e quart-temps et les prolongations** (à partir du play-by-play ESPN ou NBA.com, ou du box score par quart-temps de NBA.com). **Buzzer-beater** : si un joueur a marqué le panier de la victoire à la sirène (dernière seconde du 4e QT ou d'une prolongation), il est automatiquement le Clutch ; s'il y en a plusieurs, prendre celui qui a le meilleur game score du match. Si les données du 4e QT sont introuvables et qu'il n'y a pas de buzzer-beater, la catégorie Clutch est écartée ce jour-là. `desc` : « Le meilleur game score du 4e quart-temps (et prolongations) parmi les vainqueurs, ou l'auteur d'un buzzer-beater. »
+   - **6e homme de la nuit** : parmi les joueurs **non titulaires** (entrés en cours de match, d'après le box score), le plus haut game score. `desc` : « Le meilleur game score parmi les remplaçants. »
+   - **Choix de la catégorie du jour** : désigner d'abord le joueur de chacune des 4 catégories, puis calculer son **écart à ses moyennes**, sous forme de rapport, sur la stat de la catégorie :
+     - Looser : moyenne de points ÷ points de la nuit (points de la nuit comptés au moins 2) ;
+     - Défensif : score défensif de la nuit ÷ son score défensif moyen (3 × INT/m + 2 × CTR/m + DÉV/m ; moyenne comptée au moins 1) ;
+     - Clutch : points du 4e QT et prolongations ÷ (moyenne de points ÷ 4) (dénominateur compté au moins 1) ;
+     - 6e homme : points de la nuit ÷ moyenne de points (moyenne comptée au moins 3).
+     La catégorie au **plus grand rapport** l'emporte. Exceptions : un **buzzer-beater** impose le Clutch ; sinon, **jamais deux jours de suite la même catégorie** (regarder la 5e devinette de la veille dans `data/days/`) : prendre alors la suivante du classement. Égalité : Clutch, Défensif, 6e homme, puis Looser. Moyennes : mêmes sources et mêmes règles que pour la Révélation.
+   - Écrire dans `notes` le classement des 4 catégories avec leurs rapports, et dans `why` la raison du choix du joueur (sans parler des autres catégories : la vérification anti-spoil le refuse).
 5. **Révélation de la nuit** (hors joueurs déjà choisis) : le joueur qui a le plus marqué **par rapport à sa moyenne**.
    - Candidats : les **25 meilleurs game scores** de la nuit, parmi tous les joueurs (vainqueurs et perdants), hors joueurs déjà choisis.
    - On classe par le **rapport points de la nuit ÷ moyenne de points**. Pour éviter les divisions absurdes, une moyenne inférieure à 3 points compte pour 3. Départage : le plus gros écart « points − moyenne ».
