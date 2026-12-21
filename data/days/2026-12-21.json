@@ -1,0 +1,456 @@
+{
+ "id": "2026-12-21",
+ "label": "Nuit du 20 au 21 décembre 2026",
+ "games": 10,
+ "matchups": [
+  {
+   "away": "WAS",
+   "home": "BKN"
+  },
+  {
+   "away": "HOU",
+   "home": "TOR"
+  },
+  {
+   "away": "PHX",
+   "home": "MEM"
+  },
+  {
+   "away": "UTA",
+   "home": "CLE"
+  },
+  {
+   "away": "SAC",
+   "home": "MIA"
+  },
+  {
+   "away": "OKC",
+   "home": "ATL"
+  },
+  {
+   "away": "SAS",
+   "home": "NOP"
+  },
+  {
+   "away": "DET",
+   "home": "BOS"
+  },
+  {
+   "away": "GSW",
+   "home": "MIL"
+  },
+  {
+   "away": "IND",
+   "home": "LAC"
+  }
+ ],
+ "notes": [
+  "10 matchs cette nuit (ESPN), tous terminés. Points, rebonds, passes, interceptions, contres, balles perdues et fautes conformes aux scores finaux et aux totaux d'équipe pour les 10 matchs.",
+  "Sources. ESPN (www) pour 9 matchs ; ESPN Mexique (Ficha) pour Pacers-Clippers, la page www étant figée avant la fin du match.",
+  "Recoupement des 5 lignes (et de la ligne OVNI) : MVP et OVNI par digestsports.com ; Frenchie et Révélation par la fiche ESPN Philippines ; Rookie par le journal ESPN Afrique ; 5e devinette par NBA.com et le journal ESPN Australie. Lignes identiques. Seul écart, sur la 5e devinette : un contre de moins chez Basket USA ; chiffre d'ESPN et de NBA.com gardé, conforme au total d'équipe.",
+  "Moyennes avant le match (indices) : MVP 27,3 en 25 (ESPN) ; Frenchie 5,7 en 19 (ESPN Philippines) ; Révélation 7,3 en 20 (ESPN Philippines) ; Rookie 18,6 en 27 (ESPN) ; 5e devinette 10,3 en 21 (ESPN Australie).",
+  "Frenchie : la ligne OVNI (game score 21,2) précède le Français éligible suivant (10,6), devant 9,5 et 2,5.",
+  "Révélation : 25 pour 6,7 en 16 matchs (archives, ×3,74) devant 12 pour 4,9 en 11 (archives, ×2,44) et 24 pour 10,0 en 18 (archives, ×2,40).",
+  "Rookie : 22,2 devant 21,8 et 15,8.",
+  "5e devinette, rapports aux moyennes (archives) : Looser ×4,65 (18,6 pts de moyenne pour 4), écarté car déjà choisi la veille ; Défensif ×2,07 (19 pour 9,2) ; 6e homme ×1,90 (19 pts pour 10,0) ; Clutch écarté : play-by-play du 4e quart-temps trouvé pour 4 matchs sur 10 seulement, et aucun panier de la victoire à la sirène repéré dans les sources lues. Déviations (NBA.com) introuvables : score défensif calculé sans elles pour tous les joueurs.",
+  "Pronos : 10 matchs le lundi 21 décembre (ESPN, heures ET ; trois horaires confirmés sur NBA.com)."
+ ],
+ "results": "9JCROlkIgojIDFETtQkTJJCIsIyVTdkIgojIMlUTtc1UHJCIsIyUPJkIgojIT9kQtQVREJCIsIyUBNlIgojIQ9kTtMVQTJCIsIyQL9kIgojIMRVQtM0SPJCIsISQJ1kIgojIBlUTtMUQTJCIsISRMNkIgojIFx0QtEEVVJCIsICWIBlIgojINVUTtgFSQJCIsIiUPRlIgojIS9EVtU1TIJCIsIiTLJkIgojIOtkQtMVQXJye",
+ "tonight": {
+  "night": "2026-12-22",
+  "lock": "2026-12-22T00:00:00Z",
+  "games": [
+   {
+    "away": "PHI",
+    "home": "CHA",
+    "start": "2026-12-22T00:00:00Z"
+   },
+   {
+    "away": "NYK",
+    "home": "CLE",
+    "start": "2026-12-22T00:00:00Z"
+   },
+   {
+    "away": "SAC",
+    "home": "ORL",
+    "start": "2026-12-22T00:00:00Z"
+   },
+   {
+    "away": "POR",
+    "home": "BKN",
+    "start": "2026-12-22T00:30:00Z"
+   },
+   {
+    "away": "CHI",
+    "home": "MIA",
+    "start": "2026-12-22T00:30:00Z"
+   },
+   {
+    "away": "PHX",
+    "home": "MIN",
+    "start": "2026-12-22T01:00:00Z"
+   },
+   {
+    "away": "MEM",
+    "home": "NOP",
+    "start": "2026-12-22T01:00:00Z"
+   },
+   {
+    "away": "MIL",
+    "home": "SAS",
+    "start": "2026-12-22T01:00:00Z"
+   },
+   {
+    "away": "IND",
+    "home": "LAL",
+    "start": "2026-12-22T03:00:00Z"
+   },
+   {
+    "away": "DEN",
+    "home": "LAC",
+    "start": "2026-12-22T03:30:00Z"
+   }
+  ]
+ },
+ "riddles": [
+  {
+   "cat": "MVP de la nuit",
+   "desc": "Le plus haut game score parmi les joueurs des équipes gagnantes.",
+   "line": [
+    [
+     "MIN",
+     "33"
+    ],
+    [
+     "PTS",
+     "33"
+    ],
+    [
+     "TIR",
+     "10/18"
+    ],
+    [
+     "3 PTS",
+     "1/4"
+    ],
+    [
+     "LF",
+     "12/14"
+    ],
+    [
+     "REB",
+     "10"
+    ],
+    [
+     "PD",
+     "6"
+    ],
+    [
+     "INT",
+     "3"
+    ],
+    [
+     "CTR",
+     "6"
+    ],
+    [
+     "BP",
+     "3"
+    ],
+    [
+     "+/-",
+     "+11"
+    ]
+   ],
+   "result": "Victoire",
+   "check": [
+    "2b59c39ed58ac40efe0dc99633e9427145e0da13054d3f588ac93eaf26885781",
+    "72b7d530a26244baba3c5a812626a00defc01f5416f2fee282eb6d9fd38e9fe0",
+    "8de22901ba27cd99052ad97d9ddcfd315139946e843a6d4ed9702cac61ef7225",
+    "bad1676941c9eee55f0e72d9fd90c7555cf76c685f81a4db0127062801217199"
+   ],
+   "secret": "=0nIvBXbuV3br9GdlRnbh1ycp5mbhl2ZvcDM1MDMy8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJyahVmcmByalVmcnJCIsIybw1mb192avRXZ05WYgMXau5WYpdmIgwiIzlmbuFWanJCIsIybw1mb192avRXZ05WYisFI6Iyc0BXZjNWYiACLi4yclRXdulWbgMzMg4WZgMXZyRnbvNGI2ACdlBycu9Wa0BXZjJXZ05WagMDIsMXZzNXYwBiNgwyck52biVmcgATMgwCOx8CMxACoDDyc05WavBHIzMDI6ASK2wCOyACdlBiNskjMgQnbhZXZkBCL2wCNzgCIzVGduFmbnF2ZgMXZwlWdxl6wgMXZkBSZy92YzBSZtF2ZgQXdhhGIzVHbQJCI6ISeodnIgwSXiMHajRXYtBSNyAiblByc0BHIzwyNyAiOg42bzlWYzBSZ0RXZjBSZu5WZ59WTiACLiEkQOBibvNXahNHIlRTMgcrwgkSZjh6wydEKgM3brlGdpxGa0FGbpZEI1RGI15WZ2BCLzEDMyACdmFmckBSYsBSZkBCep9GajBSZ1EjIgwiI0NXRgU2YuVmcpOsZu92QgcrwgQncvZGIyVWaslWQisFI6Iyc05WaoJCIsICdhVGSgkWbhlWTiAiOi0WYlRnIgwiIvBXbuV3br9GdlRnbBBycp5mbhl2RiAiOiIXZ3NnbhJye"
+  },
+  {
+   "alien": {
+    "line": [
+     [
+      "MIN",
+      "35"
+     ],
+     [
+      "PTS",
+      "27"
+     ],
+     [
+      "TIR",
+      "8/17"
+     ],
+     [
+      "3 PTS",
+      "0/3"
+     ],
+     [
+      "LF",
+      "11/12"
+     ],
+     [
+      "REB",
+      "12"
+     ],
+     [
+      "PD",
+      "1"
+     ],
+     [
+      "INT",
+      "0"
+     ],
+     [
+      "CTR",
+      "4"
+     ],
+     [
+      "BP",
+      "3"
+     ],
+     [
+      "+/-",
+      "+10"
+     ]
+    ],
+    "result": "Victoire",
+    "check": [
+     "74678981e89619a52fc94bffef66df0b26b4908dd5ddb9cdf22e0bdc2cf9a843",
+     "a81752c857bb96fa09903f91577069ffd6fa21c62141d807bce6e012c5b91a44",
+     "d47d4d7b56649da4212b7268e8227f98abe40ad2084583df4abbc11484e7f0d6"
+    ],
+    "secret": "91lI5JWbldnIgwiIh1WY55WYi1WZ3JCIsISYtFWeuFmYtV2dgI3b0NWa2JyWgojIzRHclN2YhJCIsIycyVHcTBybp52b05WQg4WYTJCI6ISbhVGdiACLiEWbhlnbhJWbldFIy9GdjlmViAiOiIXZ3NnbhJye"
+   },
+   "cat": "Frenchie de la nuit",
+   "desc": "La meilleure ligne d'un joueur français (Wembanyama exclu : alien avant d'être français).",
+   "line": [
+    [
+     "MIN",
+     "24"
+    ],
+    [
+     "PTS",
+     "9"
+    ],
+    [
+     "TIR",
+     "4/9"
+    ],
+    [
+     "3 PTS",
+     "1/2"
+    ],
+    [
+     "LF",
+     "0/0"
+    ],
+    [
+     "REB",
+     "7"
+    ],
+    [
+     "PD",
+     "7"
+    ],
+    [
+     "INT",
+     "2"
+    ],
+    [
+     "CTR",
+     "1"
+    ],
+    [
+     "BP",
+     "3"
+    ],
+    [
+     "+/-",
+     "−1"
+    ]
+   ],
+   "result": "Défaite",
+   "check": [
+    "81e09066653574963e45cdc08dd2767d2290b476f57ae7710b997bccf9158e02",
+    "fef6b1fe672b7af6d2c30f25402d313812cef27ffae98fada9c58220f4af544a"
+   ],
+   "secret": "==QficmbllGZtUmbh12c192LycTMxMjNx8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJyZuVWakBSZuFWbzV3biACLicmbllGZisFI6Iyc0BXZjNWYiACLi4SZ0lWYml6wkBSYsBSqDL3ZsFWbgwyclRXdulWbgQjMg4WZgMXZzNXYwByNgQXZgMHZu9mYlJHI3ACLzRnbp9GcgkDI6ASK1wiMgQXZgUDL5ACduFmdlRGIsYDLwEDKgMXZsJWanlGbpOMIzlWYnOsbhJnRgMXZkBSZy92YzBSZtF2ZgIXdlxGbpVWTiAiOikHa3JCIs0lIzh2Y0FWbgkTMg4WZgMHdwByNsUDI6AibvNXahNHIlRHdlNGIl5mbll3bNJCIsISQC5EIu92cpF2cgUWNgcrwgMncltWYlJnQgQmbhxWYlpFI3VmTgMXZsBichBHIpO8czFGcgwiMyAjMgQnZhJHZgEGbgUGZggXavh2YgUWMxICIsICdzVEIlNmblJXqDbmbvNEI3KMIyVWaslWQisFI6Iyc05WaoJCIsIycrNWdCBSZltWdhdHbp1kIgojItFWZ0JCIsIyZuVWaEBSZuFWbzV3TiAiOiIXZ3NnbhJye"
+  },
+  {
+   "cat": "Révélation de la nuit",
+   "desc": "Le joueur qui a le plus marqué par rapport à sa moyenne (parmi les 25 meilleurs game scores).",
+   "line": [
+    [
+     "MIN",
+     "36"
+    ],
+    [
+     "PTS",
+     "25"
+    ],
+    [
+     "TIR",
+     "9/14"
+    ],
+    [
+     "3 PTS",
+     "7/11"
+    ],
+    [
+     "LF",
+     "0/0"
+    ],
+    [
+     "REB",
+     "5"
+    ],
+    [
+     "PD",
+     "2"
+    ],
+    [
+     "INT",
+     "0"
+    ],
+    [
+     "CTR",
+     "0"
+    ],
+    [
+     "BP",
+     "1"
+    ],
+    [
+     "+/-",
+     "+3"
+    ]
+   ],
+   "result": "Défaite",
+   "check": [
+    "786d819ea766e4256cbaf0576c203240f01f92cf876e499179b2ee1baf4ca267",
+    "de67b896fed708647a7a023227264451cf3fd91550a79c71a49cb55d5cfda0e1"
+   ],
+   "secret": "==QfiMXdyR3ctgXYt9iMyYTOyYTMvIXZ5FGbw9SbvNmLhJmbuc3d39yL6MHc0RHaiAiOiUGbpZ2byBnIgwSXiMXdyR3ciACLiMXdyR3cggXYtJyWgojIzRHclN2YhJCIsIiLzVmcvN2cgUWbhdGIzJXdlxGbpVWbgUjMgMXZsBSatJXYwBCdy9GcwFmcgM3bydGIzVHbwBSZsBCLl5mbll3btBSYzBycp9mZgcDLzAiOgkiTQNVRgoXZoNGIzh2Y0FWbgAjMg4WZgMDL3gCIzVmdph2YyFGIz9mbgMnbhRGIzh2Y0FWbgYTMg4WZgMHdul2bwByNsYDIlRGIl5mbll3btBSZuVHIyV3bwByclRXdulWbgYzMg4WZgMHdul2bwBSNyICI6ISeodnIgwSXiMHajRXYtBCMyAiblByc0BHIzwyNgoDIu92cpF2cgUGd0V2YgUmbuVWev1kIgwiIBJkTg42bzlWYzBSZ4AytCDCb1FGUlREIyFGcgk6wzNXYwBCLpOMdmFmckBibv5kIgwiI0NXZ19EIlNmblJXqDbmbvNEI3KMIyVWaslWYg8CIlJHqDnmcyFkIbBiOiMHdulGaiACLiMnclBHcpx2QgEETiAiOi0WYlRnIgwiIzVnc0NFI4FWTiAiOiIXZ3NnbhJye"
+  },
+  {
+   "cat": "Rookie de la nuit",
+   "desc": "Le meilleur game score parmi les rookies.",
+   "line": [
+    [
+     "MIN",
+     "34"
+    ],
+    [
+     "PTS",
+     "26"
+    ],
+    [
+     "TIR",
+     "10/16"
+    ],
+    [
+     "3 PTS",
+     "2/5"
+    ],
+    [
+     "LF",
+     "4/6"
+    ],
+    [
+     "REB",
+     "6"
+    ],
+    [
+     "PD",
+     "4"
+    ],
+    [
+     "INT",
+     "0"
+    ],
+    [
+     "CTR",
+     "2"
+    ],
+    [
+     "BP",
+     "1"
+    ],
+    [
+     "+/-",
+     "+22"
+    ]
+   ],
+   "result": "Victoire",
+   "check": [
+    "56fb648c7e57ddf0fd2004bb8a2985b66423072e2e8c59fbde5be3de666f1e0c",
+    "7e7cf482e504b1a972ed54da2673aeede581916295740be6bc4a3a3496d1dcd6",
+    "e5bb3a1038419feb8ac2ed911682ffc508a51bbbabf3f506c090136820e8350d"
+   ],
+   "secret": "9JyZy9mYlRmblxWLsVGehl3L1YDOyQjNx8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJyZy9mYlRmblxGIsVGehlnIgwiIsVGehlnIgwiInJ3biVGZuVGbisFI6Iyc0BXZjNWYiACLi4iMysCIsMXZ0Vnbp1GI0MDIuVGIzVmc052bjBiMgQXZgMXZzNXYwBCNgwyck52biVmcgYDIsYTMvATMgA6wgMHdul2bwBiNyAiOgkCOsUTMgQXZggDLxIDI05WY2VGZgwiMsIjMoACdpVnbgEGbgUGZgMXZpt2bvJHIzVGZgUmcvN2cgUWbhdGIyVXZsxWal1kIgojI5h2diACLdJycoNGdh1GI3IDIuVGIzRHcgYDL4EDI6AibvNXahNHIlRHdlNGIl5mbll3bNJCIsISQC5EIu92cpF2cgUmcxAytCDibhdWaoNWaNBichBHIpO8czFGcgwiNyAjMgQnZhJHZgEGbgUGZggXavh2YgUWMxICIsICdzVWdPBSZj5WZyl6wm52bDBytCDCdy9mZgIXZpxWaBJyWgojIzRnbphmIgwiIzJ3bpJnchdFIlRXY0NFIuVGZs92RiAiOi0WYlRnIgwiInJ3biVGZuVGTgwWZ4FWWiAiOiIXZ3NnbhJye"
+  },
+  {
+   "cat": "Défensif de la nuit",
+   "desc": "Le meilleur score défensif : 3 × interceptions + 2 × contres + déviations.",
+   "line": [
+    [
+     "MIN",
+     "31"
+    ],
+    [
+     "PTS",
+     "20"
+    ],
+    [
+     "TIR",
+     "7/15"
+    ],
+    [
+     "3 PTS",
+     "0/2"
+    ],
+    [
+     "LF",
+     "6/7"
+    ],
+    [
+     "REB",
+     "8"
+    ],
+    [
+     "PD",
+     "6"
+    ],
+    [
+     "INT",
+     "3"
+    ],
+    [
+     "CTR",
+     "5"
+    ],
+    [
+     "BP",
+     "2"
+    ],
+    [
+     "+/-",
+     "+2"
+    ]
+   ],
+   "result": "Victoire",
+   "check": [
+    "32b2dcd1aa65f1ca73712f73f46a0d42e9fd172fd75ac149fcd9eb2b4afb9132",
+    "ca0b632944949d1ed8050df24328cd11747be3135d4e5bf5ea70d93a9fff0c24",
+    "e0bbf2afb80c7746d1f4f019754bb6db3e00c03f4bc10854a235ecadd109d140"
+   ],
+   "secret": "=0nIzVGb59mYtkXYyJXdt1ibpxGbvN2L3YDOyQjNx8icllXYsB3Lt92YuEmYu5yd3d3LvozcwRHdoJCI6ISZslmZvJHciACLdJyclxWevJGI5FmcyVXbiACLiMXZsl3biBSehJnc11GIulGbs92YiACLiMXZsl3biJyWgojIzRHclN2YhJCIsIiLzVmdph2YyFGIz9mbgMnbhRGIzh2Y0FWbgETMg4WZgIDL5ASZkBSZu5WZ59WbgUmb1Bic19GcgwSKzVGbilmbvB3cpRGIu9mbgMnbvlGdhlmdpOMZoASOxASZkBiZpNnblZWqDTGIlJ3bjNHI6AyclRXdulWbgEzMg4WZgMXZyRnbvNGI1ACdlBycu9Wa0BXZjJXZ05WagMjIgojI5h2diACLdJycoNGdh1GIxIDIuVGIzRHcgMDLwEDI6AibvNXahNHIlRHdlNGIl5mbll3bNJCIsISQC5EIu92cpF2cgUmMgcrwgEmbpx2byF2QggGd192UgIXYwBSqDP3chBHIsUjMwIDI0ZWYyRGIhxGIlRGI4l2boNGIlljIgwiI0NXRgU2YuVmcpOsZu92QgcrwgQ3b2lGcg8CI0J3bmBicllGbpFkIbBiOiMHdulGaiACLiMncvRHchJFIvRnbvJ3bUJCI6ISbhVGdiACLiMXZsl3bC1SehJnc11EIulGbs92QiAiOiIXZ3NnbhJye"
+  }
+ ]
+}

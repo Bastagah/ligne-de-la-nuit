@@ -1,6 +1,6 @@
 {
- "note": "Rookies 2026-27 : 1er tour de la draft 2026 (NBC Sports) et Meleek Thomas (2e tour). À compléter lors de la vérification hebdomadaire (2e tour, joueurs non draftés). Voir TASK.md. Vérification du 23/11/2026 : ajout de 2e tours et non draftés 2026 confirmés par deux sources (Brazile, Miller, Conwell, B. Smith, Sharp, Hopkins, Pierre Jr., Dix, Ike). Vérification du 14/12/2026 : ajout de Ja'Kobi Gillespie (2026, 2e tour, 42e, SAS), Tyler Bilodeau (2026, 2e tour, 43e, BKN) et Nate Bittle (non drafté, TOR), « Rookie » sur NBA.com et confirmés par ESPN.",
- "verified_on": "2026-12-14",
+ "note": "Rookies 2026-27 : 1er tour de la draft 2026 (NBC Sports) et Meleek Thomas (2e tour). À compléter lors de la vérification hebdomadaire (2e tour, joueurs non draftés). Voir TASK.md. Vérification du 23/11/2026 : ajout de 2e tours et non draftés 2026 confirmés par deux sources (Brazile, Miller, Conwell, B. Smith, Sharp, Hopkins, Pierre Jr., Dix, Ike). Vérification du 14/12/2026 : ajout de Ja'Kobi Gillespie (2026, 2e tour, 42e, SAS), Tyler Bilodeau (2026, 2e tour, 43e, BKN) et Nate Bittle (non drafté, TOR), « Rookie » sur NBA.com et confirmés par ESPN. Vérification du 21/12/2026 : ajout de Nick Martinelli (2026, 2e tour, 55e, LAC) et Tre Donaldson (non drafté, MIA), « Rookie » sur NBA.com et ESPN.",
+ "verified_on": "2026-12-21",
  "players": [
   "AJ Dybantsa",
   "Darryn Peterson",
@@ -44,6 +44,8 @@
   "Graham Ike",
   "Ja'Kobi Gillespie",
   "Tyler Bilodeau",
-  "Nate Bittle"
+  "Nate Bittle",
+  "Nick Martinelli",
+  "Tre Donaldson"
  ]
 }
