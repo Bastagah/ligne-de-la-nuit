@@ -363,5 +363,36 @@
    ],
    "secret": "=0nIuVWZydWLlRnbvZXYq9CM1cTOyYTMvIXZ5FGbw9SbvNmLhJmbuc3d39yL6MHc0RHaiAiOiUGbpZ2byBnIgwSXi4WZlJ3ZgUGdu9mdhpmIgwiIuVWZydmIbBiOiMHdwV2YjFmIgwiIukCNxIJiiDSZyRnbvNGI1EjkIKOKg0yLrAycpFmd1FWbgMXdsBHI1FGIll6wnFGdyFGcpOMZgwic1VWdvpGIlJHd1FGIuVHIjVmdhBSZy92YzBSZtF2ZgUXYgk6w0lGbhdWiDDiLzVGd15WatBSMyAiblBSNvADIgOMI0BHIwAiOgUGdpFmZpOMZgUmb1BycuFGZgMXdsBHI19GIzVGd15WatBCMyACoDDycyVXZ19magMXZsBSatJXYwBSK2wSMSio4oASZy92YzBSZtF2ZgMXYiByc1xGUiAiOikHa3JCIs0lIzh2Y0FWbgQjMg4WZgMHdwBCOsYDI6AibvNXahNHIlRHdlNGIl5mbll3bNJCIsISQC5EIu92cpF2cgUGOgcrwgQmcvZGZhJFIyFGcgk6wzNXYwBCLpOMdmFmckBibv5kIgwiI0NXRgU2YuVmcpOsZu92QgcrwgUmcoOcayJXQisFI6Iyc05WaoJCIsIycu9GdzlGUgQXavJHdlRkIgojItFWZ0JCIsIiblVmcHBSZ052b2FmSiAiOiIXZ3NnbhJye"
   }
- ]
+ ],
+ "tonight": {
+  "night": "2026-12-26",
+  "lock": "2026-12-25T17:00:00Z",
+  "games": [
+   {
+    "away": "SAS",
+    "home": "NYK",
+    "start": "2026-12-25T17:00:00Z"
+   },
+   {
+    "away": "MIA",
+    "home": "BOS",
+    "start": "2026-12-25T19:30:00Z"
+   },
+   {
+    "away": "PHI",
+    "home": "LAL",
+    "start": "2026-12-25T22:00:00Z"
+   },
+   {
+    "away": "OKC",
+    "home": "MIN",
+    "start": "2026-12-26T01:00:00Z"
+   },
+   {
+    "away": "DEN",
+    "home": "GSW",
+    "start": "2026-12-26T03:30:00Z"
+   }
+  ]
+ }
 }
