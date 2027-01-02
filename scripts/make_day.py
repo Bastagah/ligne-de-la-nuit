@@ -23,8 +23,8 @@ Format du fichier brut :
   ],
   "notes": ["Source des stats...", "Moyennes : ..."],
   "winners": {"SAS-CHI": "SAS", ...},   # vainqueur de chaque match de la nuit (clé AWAY-HOME), caché dans "results"
-  "tonight": {"night": "2026-11-13", "lock": "2026-11-13T00:00:00Z",   # pronos : matchs de la nuit à venir
-              "games": [{"away": "MEM", "home": "WAS", "start": "2026-11-13T00:00:00Z"}, ...]}  # lock = 1er coup d'envoi (UTC)
+  "tonight": {"night": "2026-11-13",   # pronos : matchs de la nuit à venir ; heures de l'Est (ET), le script calcule l'UTC et le verrouillage
+              "games": [{"away": "MEM", "home": "WAS", "date_et": "2026-11-12", "et": "19:00"}, ...]}  # heure de l'Est telle qu'affichée
 }
 """
 import base64, hashlib, json, re, sys, unicodedata
@@ -75,6 +75,26 @@ def check_spoilers(riddles):
     if errors:
         raise SystemExit("SPOIL – réécris ces textes sans nommer les autres réponses ni les autres catégories :\n- " + "\n- ".join(sorted(set(errors))))
 
+
+def build_tonight(t):
+    """Pronos du soir. Chaque match donne son heure de l'Est telle que l'affiche le calendrier (`date_et` + `et`, ex. "2027-01-01" et "17:00")
+    et le script calcule l'heure UTC (heure d'hiver ou d'été gérée automatiquement). Plus de conversion à la main."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    games = []
+    for g in t["games"]:
+        if "et" in g:
+            dt = datetime.fromisoformat(g["date_et"] + "T" + g["et"]).replace(tzinfo=ZoneInfo("America/New_York"))
+            start = dt.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+        else:
+            start = g["start"]
+        games.append({"away": g["away"], "home": g["home"], "start": start})
+    games.sort(key=lambda g: g["start"])
+    lock = games[0]["start"]
+    paris = datetime.fromisoformat(lock.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Paris"))
+    print(f"Pronos : {len(games)} matchs, verrouillage à {paris:%H:%M} (Paris) = {lock}")
+    return {"night": t["night"], "lock": lock, "games": games}
+
 def main(path):
     raw = json.loads(Path(path).read_text())
     assert 3 <= len(raw["riddles"]) <= 5, "il faut 5 devinettes (3 ou 4 pour les anciens jours)"
@@ -87,9 +107,7 @@ def main(path):
         assert all(w in k.split("-") for k, w in raw["winners"].items()), "winners : vainqueur hors du match"
         out["results"] = hide(raw["winners"])
     if raw.get("tonight"):
-        t = raw["tonight"]
-        assert t["games"] and t["lock"] == min(g["start"] for g in t["games"]), "tonight : lock = 1er coup d'envoi"
-        out["tonight"] = t
+        out["tonight"] = build_tonight(raw["tonight"])
     out["riddles"] = []
     for r in raw["riddles"]:
         assert len(r["hints"]) == 3, "il faut 3 indices par devinette"
@@ -120,4 +138,10 @@ def main(path):
     print("ok", out["id"])
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--tonight":
+        # Matin sans devinettes : python3 scripts/make_day.py --tonight brut_tonight.json data/days/<dernière journée>.json
+        day_path = Path(sys.argv[3]); d = json.loads(day_path.read_text())
+        d["tonight"] = build_tonight(json.loads(Path(sys.argv[2]).read_text()))
+        day_path.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+    else:
+        main(sys.argv[1])
